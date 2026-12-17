@@ -1,191 +1,330 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MilinCloud — технологическая платформа для стабильной работы сетевых и облачных сервисов, серверной инфраструктуры и мониторинга.">
-  <meta property="og:title" content="MilinCloud — Надёжная цифровая инфраструктура">
-  <meta property="og:description" content="Современная облачная и сетевая инфраструктура с фокусом на производительность, безопасность и доступность сервисов.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta name="theme-color" content="#07111f">
-  <title>MilinCloud — Надёжная цифровая инфраструктура</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
-  <header class="site-header" data-header>
-    <nav class="nav container" aria-label="Основная навигация">
-      <a class="logo" href="#home" aria-label="MilinCloud — на главную">
-        <span class="logo__mark" aria-hidden="true">M</span>
-        <span>MilinCloud</span>
-      </a>
-      <div class="nav__links" aria-label="Разделы сайта">
-        <a href="#home" aria-current="page">Главная</a>
-        <a href="#features">Возможности</a>
-        <a href="#infrastructure">Инфраструктура</a>
-        <a href="#operations">Подход</a>
-        <a href="#status">Статус</a>
-      </div>
-      <a class="nav__button" href="#status">Проверить статус</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero section" id="home" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__content reveal">
-          <p class="eyebrow">Cloud infrastructure platform</p>
-          <h1 id="hero-title">Надёжная цифровая инфраструктура</h1>
-          <p class="hero__lead">Технологическая платформа для стабильной работы сетевых и облачных сервисов.</p>
-          <p class="hero__text">Мы разрабатываем и поддерживаем собственную серверную инфраструктуру, уделяя особое внимание производительности, безопасности и доступности сервисов.</p>
-          <div class="hero__actions" aria-label="Основные действия">
-            <a class="button button--primary" href="#features">Узнать больше</a>
-            <a class="button button--secondary" href="#status">Статус системы</a>
-          </div>
-          <dl class="hero__badges" aria-label="Ключевые ориентиры MilinCloud">
-            <div><dt>Фокус</dt><dd>доступность</dd></div>
-            <div><dt>Подход</dt><dd>мониторинг</dd></div>
-            <div><dt>Архитектура</dt><dd>рост без спешки</dd></div>
-          </dl>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MilinCloud — Облачная инфраструктура</title>
+    <meta
+      name="description"
+      content="Интерактивная карта сети MilinCloud, проверка доступности сайта и документация по мониторингу."
+    />
+    <meta property="og:title" content="MilinCloud — Облачная инфраструктура" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Изучите маршруты между узлами и проверьте доступность сайта из своего браузера."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/Mil1n/Dummy-Site/master/assets/preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-en="Skip to content">К содержимому</a>
+    <header>
+      <div class="wrap row">
+        <a href="#home" class="brand"
+          ><img
+            src="assets/logo.svg"
+            width="36"
+            height="36"
+            alt=""
+          />MilinCloud</a
+        >
+        <nav id="links">
+          <a href="#infrastructure" data-en="Network">Сеть</a
+          ><a href="#status" data-en="Status">Статус</a
+          ><a href="#docs" data-en="Docs">Документация</a><a href="#faq">FAQ</a>
+        </nav>
+        <div class="tools">
+          <button id="lang">EN</button
+          ><button id="theme" aria-label="Сменить тему">☼</button
+          ><a class="btn" href="#account" data-en="Account">Кабинет</a
+          ><button
+            id="menu"
+            aria-controls="links"
+            aria-expanded="false"
+            aria-label="Меню"
+          >
+            ☰
+          </button>
         </div>
-
-        <div class="hero__visual reveal" aria-hidden="true">
-          <div class="cloud-orbit">
-            <div class="orbital-ring orbital-ring--outer"></div>
-            <div class="orbital-ring orbital-ring--inner"></div>
-            <span class="node node--one"></span>
-            <span class="node node--two"></span>
-            <span class="node node--three"></span>
-            <span class="node node--four"></span>
-            <svg class="network" viewBox="0 0 520 420" role="img">
-              <defs>
-                <linearGradient id="lineGradient" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0" stop-color="#58c7ff" />
-                  <stop offset="1" stop-color="#9a7cff" />
-                </linearGradient>
-              </defs>
-              <path d="M92 282 C138 196 200 152 278 162 C356 172 410 228 438 112" />
-              <path d="M130 120 C190 210 288 246 412 292" />
-              <path d="M104 292 L222 322 L418 292 L392 126 L260 82 L130 120 Z" />
-            </svg>
-            <div class="server-stack">
-              <span></span>
-              <span></span>
-              <span></span>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div id="home">
+        <section id="infrastructure">
+          <div>
+            <small><i></i> MILINCLOUD &nbsp; / &nbsp; NETWORK 02</small>
+            <h1>
+              <span data-en="Cloud">Облачная</span><br /><em
+                data-en="infrastructure"
+                >инфраструктура</em
+              >
+            </h1>
+            <p
+              data-en="Explore routes between nodes and check how quickly MilinCloud responds from your network."
+            >
+              Изучайте маршруты между узлами и проверяйте, как быстро MilinCloud
+              отвечает из вашей сети.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#status"
+                ><span data-en="Check status">Проверить статус</span>
+                <svg
+                  aria-hidden="true"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5H19V18" /></svg></a
+              ><a class="btn" href="#docs" data-en="Documentation"
+                >Документация</a
+              >
             </div>
           </div>
-        </div>
+          <figure>
+            <div class="globe">
+              <svg viewBox="0 0 500 500" aria-hidden="true">
+                <g id="routes"></g>
+              </svg>
+              <div id="nodes"></div>
+            </div>
+            <figcaption>
+              <span data-en="Demo map">Демокарта</span> ·
+              <output id="region"></output>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="features">
+          <small
+            >01 &nbsp; / &nbsp; <span data-en="Platform">Платформа</span></small
+          >
+          <h2 data-en="Inside the network">Как устроена сеть</h2>
+          <div class="grid">
+            <article>
+              <b
+                ><svg
+                  aria-hidden="true"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M9 5H3v6h6zM21 5h-6v6h6zM15 16H9v6h6zM6 11v2h12v-2M12 13v3"
+                  /></svg
+              ></b>
+              <h3 data-en="Routing">Маршрутизация</h3>
+              <p
+                data-en="Select a node on the globe to highlight its links to neighbouring regions."
+              >
+                Выберите узел на глобусе, чтобы увидеть его связи с соседними
+                регионами.
+              </p>
+              <a href="#infrastructure" data-en="Explore map ↑">К карте ↑</a>
+            </article>
+            <article>
+              <b
+                ><svg
+                  aria-hidden="true"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12h6l3-9 5 18 3-9h5" /></svg
+              ></b>
+              <h3 data-en="Monitoring">Мониторинг</h3>
+              <p
+                data-en="Compare site availability and response times across recent checks."
+              >
+                Сравните доступность сайта и время ответа по последним
+                проверкам.
+              </p>
+              <a href="#status" data-en="View charts →">К графикам →</a>
+            </article>
+            <article>
+              <b
+                ><svg
+                  aria-hidden="true"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"
+                  /></svg
+              ></b>
+              <h3 data-en="Personal settings">Личные настройки</h3>
+              <p
+                data-en="Save your preferred node, theme and language to your profile."
+              >
+                Сохраните выбранный узел, тему и язык в своём профиле.
+              </p>
+              <a href="#account" data-en="Open account →">В кабинет →</a>
+            </article>
+          </div>
+        </section>
+        <section id="docs">
+          <small
+            >02 &nbsp; / &nbsp;
+            <span data-en="Documentation">Документация</span></small
+          >
+          <h2 id="operations" data-en="How to read the metrics">
+            Как читать показатели
+          </h2>
+          <h3 data-en="Availability">Доступность</h3>
+          <p
+            data-en="Every 15 seconds while the status page is visible, the browser requests the homepage without using its cache. A matching page within 5 seconds counts as a success."
+          >
+            Каждые 15 секунд на открытой вкладке статуса браузер запрашивает
+            главную страницу без кеша. Успехом считается получение страницы
+            MilinCloud за 5 секунд.
+          </p>
+          <h3 data-en="Response time">Время ответа</h3>
+          <p
+            data-en="Includes the entire HTML transfer. Your connection affects the result. Compare several samples before drawing conclusions."
+          >
+            Включает загрузку всего HTML. На результат влияет ваше соединение.
+            Сравните несколько замеров подряд.
+          </p>
+          <h3 data-en="Server load">Нагрузка сервера</h3>
+          <p
+            data-en="The optional API reports the host’s one-minute load average. A value of 2 means roughly two tasks running or waiting for resources. This is not a CPU percentage."
+          >
+            Серверный API передаёт среднюю нагрузку хоста за минуту. Значение 2
+            означает около двух выполняющихся или ожидающих ресурсы задач. Это
+            не процент загрузки процессора.
+          </p>
+        </section>
+        <section id="faq">
+          <small>03 &nbsp; / &nbsp; FAQ</small>
+          <h2 data-en="Common questions">Частые вопросы</h2>
+          <details>
+            <summary data-en="Where are the servers located?">
+              Где находятся серверы?
+            </summary>
+            <p
+              data-en="The map illustrates a possible topology. It does not disclose server locations or live traffic."
+            >
+              Карта показывает пример топологии. Реальные адреса серверов и
+              трафик на ней не отображаются.
+            </p>
+          </details>
+          <details>
+            <summary data-en="Does one failed check mean an outage?">
+              Ошибка проверки означает сбой?
+            </summary>
+            <p
+              data-en="A local connection problem can also cause a timeout. Retry on another network. These samples do not measure an SLA."
+            >
+              Тайм-аут возможен и при проблемах с вашим подключением. Повторите
+              проверку из другой сети. Эти замеры не определяют SLA.
+            </p>
+          </details>
+          <details>
+            <summary data-en="What is stored?">Что сохраняется?</summary>
+            <p
+              data-en="Preferences stay in this browser until you save them to an account. Chart data lasts until reload."
+            >
+              Настройки остаются в браузере, пока вы не сохраните их в кабинете.
+              История графиков хранится до перезагрузки страницы.
+            </p>
+          </details>
+        </section>
       </div>
-    </section>
-
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section__heading reveal">
-          <p class="eyebrow">Возможности</p>
-          <h2 id="features-title">Платформа для устойчивой работы сервисов</h2>
-          <p>Каждый элемент страницы подчёркивает спокойный корпоративный образ: меньше шума, больше понятной информации о технологической базе.</p>
+      <section id="status" hidden>
+        <small>MILINCLOUD / HTTP</small>
+        <h2 data-en="Site status">Статус сайта</h2>
+        <p data-en="Last 30 checks from this browser · every 15 seconds">
+          Последние 30 проверок из этого браузера · каждые 15 секунд
+        </p>
+        <div class="actions">
+          <button class="btn primary" id="check" data-en="Check now">
+            Проверить сейчас</button
+          ><output id="result"></output>
         </div>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card__icon card__icon--uptime" aria-hidden="true"></div>
-            <h3>Стабильная работа</h3>
-            <p>Инфраструктура проектируется с учётом высокой доступности и постоянного мониторинга.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon card__icon--technology" aria-hidden="true"></div>
-            <h3>Современные технологии</h3>
-            <p>Используются актуальные программные решения и современные серверные платформы.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon card__icon--security" aria-hidden="true"></div>
-            <h3>Безопасность</h3>
-            <p>Регулярное обновление компонентов и контроль состояния инфраструктуры.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon card__icon--scale" aria-hidden="true"></div>
-            <h3>Масштабируемость</h3>
-            <p>Архитектура позволяет постепенно расширять ресурсы по мере развития проекта.</p>
-          </article>
+        <div class="grid" id="charts"></div>
+      </section>
+      <section id="account" hidden>
+        <small>MILINCLOUD / ID</small>
+        <h2 data-en="Account">Личный кабинет</h2>
+        <p id="message" role="status"></p>
+        <form hidden id="login">
+          <label
+            ><span data-en="Username">Логин</span
+            ><input
+              name="username"
+              autocomplete="username"
+              required
+              pattern="[a-zA-Z0-9_]{3,32}"
+              placeholder="user_01"
+          /></label>
+          <label
+            ><span data-en="Password (12+ characters)"
+              >Пароль (от 12 символов)</span
+            ><input
+              type="password"
+              autocomplete="current-password"
+              name="password"
+              minlength="12"
+              maxlength="128"
+              required
+          /></label>
+          <div class="actions">
+            <button class="btn primary" value="login" data-en="Sign in">
+              Войти</button
+            ><button class="btn" value="register" data-en="Register">
+              Регистрация
+            </button>
+          </div>
+        </form>
+        <div id="profile" hidden>
+          <p id="prefs"></p>
+          <div class="actions">
+            <button class="btn primary" id="save" data-en="Save settings">
+              Сохранить настройки</button
+            ><button class="btn" id="logout" data-en="Sign out">Выйти</button>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section infrastructure" id="infrastructure" aria-labelledby="infrastructure-title">
-      <div class="container infrastructure__grid">
-        <div class="reveal">
-          <p class="eyebrow">Инфраструктура</p>
-          <h2 id="infrastructure-title">Распределённая инфраструктура</h2>
-          <p>Сервисы MilinCloud размещаются на независимых серверных площадках. Это позволяет поддерживать стабильную работу системы и оперативно выполнять техническое обслуживание.</p>
-        </div>
-        <div class="metrics" aria-label="Показатели инфраструктуры">
-          <div class="metric reveal"><strong>99,9%</strong><span>целевая доступность</span></div>
-          <div class="metric reveal"><strong>24/7</strong><span>автоматический мониторинг</span></div>
-          <div class="metric reveal"><strong>Несколько регионов</strong><span>распределение ресурсов</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section operations" id="operations" aria-labelledby="operations-title">
-      <div class="container">
-        <div class="section__heading reveal">
-          <p class="eyebrow">Подход</p>
-          <h2 id="operations-title">Эксплуатация без лишнего риска</h2>
-          <p>MilinCloud развивается постепенно: сначала надёжная база, затем новые публичные возможности и расширение инфраструктурного контура.</p>
-        </div>
-        <div class="process" aria-label="Принципы эксплуатации">
-          <article class="process__item reveal">
-            <span>01</span>
-            <h3>Наблюдаемость</h3>
-            <p>Ключевые компоненты отслеживаются, чтобы быстрее замечать нестандартное поведение.</p>
-          </article>
-          <article class="process__item reveal">
-            <span>02</span>
-            <h3>Плановые обновления</h3>
-            <p>Компоненты поддерживаются в актуальном состоянии с аккуратным техническим обслуживанием.</p>
-          </article>
-          <article class="process__item reveal">
-            <span>03</span>
-            <h3>Запас для роста</h3>
-            <p>Архитектура оставляет пространство для расширения ресурсов без резких изменений.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="status" aria-labelledby="status-title">
-      <div class="container status-grid">
-        <div class="status-card reveal">
-          <p class="eyebrow">Статус системы</p>
-          <h2 id="status-title">Все системы работают нормально</h2>
-          <p class="status-summary">Статус носит информационный характер и не подключается к внешним источникам.</p>
-          <ul class="status-list" aria-label="Текущий статус систем">
-            <li><span class="status-dot"></span><span>Основная инфраструктура</span><strong>работает</strong></li>
-            <li><span class="status-dot"></span><span>Веб-сервисы</span><strong>работают</strong></li>
-            <li><span class="status-dot"></span><span>Системы мониторинга</span><strong>работают</strong></li>
-          </ul>
-          <p class="status-updated">Обновлено: <time datetime="2026-07-18" data-status-date>18 июля 2026</time></p>
-        </div>
-        <aside class="notice reveal" aria-labelledby="notice-title">
-          <p class="eyebrow">Технические работы</p>
-          <h2 id="notice-title">Проект находится в стадии развития</h2>
-          <p>Некоторые публичные функции временно недоступны. Мы продолжаем работу над инфраструктурой и постепенно добавляем новые возможности.</p>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>© 2026 MilinCloud. Все права защищены.</p>
-      <p>Infrastructure and network technologies</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+      </section>
+      <noscript>Включите JavaScript для карты, статуса и кабинета.</noscript>
+      <footer class="row">
+        <a class="brand" href="#home">MilinCloud ↑</a
+        ><a href="https://github.com/Mil1n/Dummy-Site"
+          >GitHub
+          <svg
+            aria-hidden="true"
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M5 19 19 5M6 5H19V18" /></svg
+        ></a>
+      </footer>
+    </main>
+  </body>
 </html>
