@@ -4,11 +4,12 @@ import unittest
 
 storage = tempfile.TemporaryDirectory()
 os.environ["MILIN_DATA"] = storage.name
-from server import app
+from server import app, _AUTH_BUCKETS, _AUTH_MAX, auth_throttled
 
 
 class SiteTests(unittest.TestCase):
     def setUp(self):
+        _AUTH_BUCKETS.clear()
         self.client = app.test_client()
         self.prefs = dict(lang="ru", light=False, node=1)
         self.data = dict(username="reader", password="testing-only-123", settings=self.prefs)
@@ -33,3 +34,19 @@ class SiteTests(unittest.TestCase):
         wrong = dict(self.data, password="wrong-password")
         self.assertEqual(post("/api/login", json=wrong).status_code, 401)
         self.assertEqual(post("/api/login", json=self.data).json["settings"], self.prefs)
+
+    def test_auth_rate_limit(self):
+        for _ in range(_AUTH_MAX):
+            self.assertEqual(self.client.post("/api/login", json=dict(self.data, password="testing-wrong-123")).status_code, 401)
+        blocked = self.client.post("/api/login", json=self.data)
+        self.assertEqual(blocked.status_code, 429)
+        self.assertEqual(blocked.headers["Retry-After"], "60")
+        self.assertEqual(self.client.get("/api/session").status_code, 200)
+
+    def test_rate_limit_expires(self):
+        t = [100]
+        for _ in range(_AUTH_MAX):
+            self.assertFalse(auth_throttled("fixture", "login", lambda: t[0]))
+        self.assertTrue(auth_throttled("fixture", "login", lambda: t[0]))
+        t[0] += 60
+        self.assertFalse(auth_throttled("fixture", "login", lambda: t[0]))

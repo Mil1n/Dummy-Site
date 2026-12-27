@@ -4,6 +4,9 @@ import os
 import re
 import secrets
 import sqlite3
+import time
+from collections import OrderedDict
+from threading import Lock
 from contextlib import closing
 from pathlib import Path
 
@@ -12,6 +15,28 @@ from flask import Flask, abort, request, session, send_from_directory
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__, static_folder="assets")
+# Bound expensive password hashing and account creation for repeated requests.
+_AUTH_WINDOW = 60
+_AUTH_MAX = 8
+_AUTH_BUCKETS = OrderedDict()
+_AUTH_LOCK = Lock()
+
+def auth_throttled(address, action, clock=time.monotonic):
+    now = clock()
+    key = (address or "", action)
+    with _AUTH_LOCK:
+        for old_key, (_, until) in list(_AUTH_BUCKETS.items()):
+            if until <= now:
+                _AUTH_BUCKETS.pop(old_key, None)
+        count, until = _AUTH_BUCKETS.get(key, (0, now + _AUTH_WINDOW))
+        if count >= _AUTH_MAX:
+            return True
+        _AUTH_BUCKETS[key] = (count + 1, until)
+        _AUTH_BUCKETS.move_to_end(key)
+        while len(_AUTH_BUCKETS) > 2048:
+            _AUTH_BUCKETS.popitem(last=False)
+        return False
+
 app.config.update(
     SECRET_KEY=os.getenv("MILIN_SECRET") or secrets.token_hex(32),
     MAX_CONTENT_LENGTH=4096,
@@ -42,6 +67,8 @@ def public(filename):
 
 @app.after_request
 def headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -76,6 +103,8 @@ def account(action):
     data = request.get_json()
     if not isinstance(data, dict):
         abort(400)
+    if action in ("register", "login") and auth_throttled(request.remote_addr, action):
+        return {"error": "too_many_requests"}, 429, {"Retry-After": str(_AUTH_WINDOW)}
     if action == "logout":
         session.clear()
         return current()
