@@ -76,6 +76,19 @@ def headers(response):
     return response
 
 
+@app.get("/api/lab/status")
+def lab_status():
+    return {"status": "ok", "service": "MilinCloud demo"}
+
+
+@app.post("/api/lab/echo")
+def lab_echo():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("message"), str) or len(data["message"]) > 300:
+        return {"error": "message_required_max_300"}, 400
+    return {"message": data["message"], "length": len(data["message"])}
+
+
 @app.get("/api/load")
 def load():
     return {"load": round(os.getloadavg()[0], 2) if hasattr(os, "getloadavg") else None}

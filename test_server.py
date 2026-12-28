@@ -50,3 +50,9 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(auth_throttled("fixture", "login", lambda: t[0]))
         t[0] += 60
         self.assertFalse(auth_throttled("fixture", "login", lambda: t[0]))
+
+    def test_api_lab(self):
+        self.assertEqual(self.client.get("/api/lab/status").json["status"], "ok")
+        self.assertEqual(self.client.post("/api/lab/echo", json={"message": "Привет"}).json["length"], 6)
+        self.assertEqual(self.client.post("/api/lab/echo", json={}).status_code, 400)
+        self.assertEqual(self.client.post("/api/lab/echo", json={"message": "x"*301}).status_code, 400)

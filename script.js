@@ -252,3 +252,15 @@ function route() {
 }
 window.onhashchange = route;
 route();
+
+// An allowlisted local training console: no arbitrary destinations or credentials.
+document.getElementById('labRun').addEventListener('click',async()=>{
+  const selected=document.getElementById('labRoute').value;
+  const status=document.getElementById('labStatus'), output=document.getElementById('labOutput'),run=document.getElementById('labRun');
+  const route=selected==='status'?'/api/lab/status':'/api/lab/echo';
+  const options=selected==='status'?{method:'GET'}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(selected==='invalid'?{}:{message:document.getElementById('labMessage').value})};
+  run.disabled=true;const start=performance.now();
+  try{const response=await fetch(route,options);const json=await response.json();status.textContent='HTTP '+response.status+' · '+Math.round(performance.now()-start)+' ms';output.textContent=JSON.stringify(json,null,2);}
+  catch{status.textContent='Flask API unavailable / Запустите Flask';output.textContent='';}
+  finally{run.disabled=false;}
+});

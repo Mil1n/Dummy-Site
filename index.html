@@ -307,6 +307,14 @@
           </div>
         </div>
       </section>
+      <section id="api-lab" class="card">
+        <h2>API Lab</h2><p data-en="Test fixed local demo routes. No external URL requests.">Проверяйте фиксированные локальные учебные маршруты, без запросов к сторонним сайтам.</p>
+        <label for="labRoute" data-en="Request">Запрос</label>
+        <select id="labRoute"><option value="status">GET /api/lab/status</option><option value="echo">POST /api/lab/echo</option><option value="invalid">POST /api/lab/echo (400 demo)</option></select>
+        <label for="labMessage" data-en="Message">Сообщение</label><input id="labMessage" maxlength="300" value="Hello!">
+        <button id="labRun" class="btn primary" data-en="Send demo request">Выполнить запрос</button>
+        <output id="labStatus" role="status"></output><pre id="labOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+      </section>
       <noscript>Включите JavaScript для карты, статуса и кабинета.</noscript>
       <footer class="row">
         <a class="brand" href="#home">MilinCloud ↑</a
