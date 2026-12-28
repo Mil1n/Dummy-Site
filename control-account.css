@@ -1,0 +1,22 @@
+/* Scoped MilinCloud account security UI. */
+.control-account-panel{display:grid;gap:12px;min-width:0}
+.control-account-panel h2,.control-account-panel h3{margin:0}
+.control-account-note{font-size:.87rem;line-height:1.55;opacity:.82;overflow-wrap:anywhere;margin:0}
+.control-account-private{display:grid;gap:12px;min-width:0}
+.control-account-private[hidden]{display:none}
+.control-account-card{display:grid;gap:10px;min-width:0;padding:13px;border:1px solid var(--line,#ffffff26);border-radius:12px}
+.control-account-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.control-account-list{display:grid;gap:8px;min-width:0}
+.control-account-session{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line,#ffffff26);border-radius:9px;min-width:0}
+.control-account-session-info{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.control-account-session-info small{opacity:.82}
+.control-account-login-list{margin:0;padding-inline-start:20px;max-height:230px;overflow:auto;line-height:1.6}
+.control-account-field{display:grid;gap:5px;font-size:.88rem;min-width:0}
+.control-account-field input,.control-account-button{min-width:0;max-width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--line,#ffffff26);border-radius:9px;background:var(--panel,transparent);color:inherit;font:inherit}
+.control-account-field input{width:100%}
+.control-account-button{cursor:pointer}
+.control-account-button:disabled{opacity:.5;cursor:not-allowed}
+.control-account-primary{border-color:var(--accent,#79ddc4)}
+.control-account-panel :is(button,input):focus-visible{outline:2px solid var(--accent,#79ddc4);outline-offset:2px}
+.control-account-status{font-size:.88rem;line-height:1.5;overflow-wrap:anywhere;margin:0}
+@media(max-width:520px){.control-account-session{flex-direction:column;align-items:stretch}.control-account-button{width:100%}.control-account-card{padding:10px}}

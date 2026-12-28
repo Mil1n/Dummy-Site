@@ -1,0 +1,52 @@
+/* Incident Center is independent of the original demo styles. */
+.ci-panel {display:grid;gap:14px;min-width:0;color:var(--fg,#f4f8ff)}
+.ci-card {display:grid;gap:12px;min-width:0;padding:clamp(14px,2.4vw,24px);border:1px solid var(--line,#22314a);background:var(--panel,#0d1729);border-radius:16px}
+.ci-card h3,.ci-card h4 {margin:0;line-height:1.35;font-weight:760}
+.ci-card h3 {font-size:clamp(20px,3vw,26px)}
+.ci-card h4 {font-size:1.05rem}
+.ci-card p,.ci-message {margin:0;line-height:1.55;overflow-wrap:anywhere}
+.ci-muted,.ci-message {color:var(--muted,#a3b2ca);font-size:.87rem}
+.ci-message:empty {display:none}
+.ci-mode,.ci-warning {padding:10px 12px;border:1px solid var(--line,#22314a);border-left:3px solid var(--cyan,#68ebee);border-radius:10px;background:var(--bg,#060b16);font-size:.85rem;line-height:1.5}
+.ci-warning {border-left-color:#e0a75c;color:var(--muted,#a3b2ca)}
+.ci-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:9px}
+.ci-stat {display:grid;gap:3px;padding:12px;min-width:0;background:var(--bg,#060b16);border:1px solid var(--line,#22314a);border-radius:11px}
+.ci-stat span {font-size:.82rem;color:var(--muted,#a3b2ca)}
+.ci-stat strong {font-variant-numeric:tabular-nums;font-size:clamp(18px,2.4vw,24px);line-height:1.35;color:var(--cyan,#68ebee);overflow-wrap:anywhere}
+.ci-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ci-button {font:inherit;font-size:.86rem;font-weight:650;min-height:44px;max-width:100%;padding:8px 13px;border:1px solid var(--line,#22314a);border-radius:10px;background:var(--bg,#060b16);color:var(--fg,#f4f8ff);cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.ci-button:hover:not(:disabled) {border-color:var(--blue,#77b9ff)}
+.ci-button:disabled {opacity:.5;cursor:default}
+.ci-primary {background:var(--cyan,#68ebee);color:#08252b;border-color:transparent}
+:root.light .ci-primary {color:#fff}
+.ci-form,.ci-records {display:grid;gap:11px;min-width:0}
+.ci-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;min-width:0}
+.ci-panel label {display:grid;gap:5px;min-width:0;font-size:.85rem;color:var(--muted,#a3b2ca)}
+.ci-panel :is(input,textarea,select) {font:inherit;width:100%;min-width:0;max-width:100%;padding:9px 10px;min-height:44px;border:1px solid var(--line,#22314a);border-radius:9px;background:var(--bg,#060b16);color:var(--fg,#f4f8ff)}
+.ci-panel textarea {resize:vertical;min-height:92px}
+.ci-time-field {display:grid;gap:6px;min-width:0}
+.ci-time-field .ci-button {font-size:.8rem;min-height:36px;justify-self:start}
+.ci-record {display:grid;gap:10px;padding:14px;min-width:0;border:1px solid var(--line,#22314a);border-radius:12px;background:var(--bg,#060b16)}
+.ci-record-head {display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.ci-title {font-size:1rem;min-width:0;overflow-wrap:anywhere}
+.ci-badges {display:flex;gap:6px;flex-wrap:wrap}
+.ci-pill {display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--line,#22314a);border-radius:20px;font-size:.76rem;font-weight:650;line-height:1.4;color:var(--muted,#a3b2ca)}
+.ci-severity-low {border-color:#499c93;color:var(--cyan,#68ebee)}
+.ci-severity-medium {border-color:#6a8bb5;color:var(--blue,#77b9ff)}
+.ci-severity-high {border-color:#c78d43;color:#f3be74}
+.ci-severity-critical {border-color:#d1707b;color:#ff9eab}
+:root.light .ci-severity-high {color:#91520a}
+:root.light .ci-severity-critical {color:#a73545}
+.ci-details {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px;margin:0}
+.ci-details div {min-width:0}
+.ci-details dt {font-size:.77rem;color:var(--muted,#a3b2ca)}
+.ci-details dd {margin:0;font-size:.87rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ci-notes {font-size:.87rem;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted,#a3b2ca)}
+@media(max-width:480px){
+  .ci-card {padding:13px;gap:10px}
+  .ci-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ci-stat {padding:9px}
+  .ci-fields {grid-template-columns:1fr}
+  .ci-actions .ci-button {flex:1 1 124px}
+  .ci-record {padding:11px}
+}

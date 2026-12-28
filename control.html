@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MilinCloud Control Center — локальная панель инфраструктуры и мониторинга.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>MilinCloud / Control Center 3.0</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="control-shell.css">
+  <link rel="stylesheet" href="control-metrics.css">
+  <link rel="stylesheet" href="control-infrastructure.css">
+  <link rel="stylesheet" href="control-monitor.css">
+  <link rel="stylesheet" href="control-incidents.css">
+  <link rel="stylesheet" href="control-account.css">
+  <script type="module" src="control-shell.mjs"></script>
+</head>
+<body class="cc-page">
+  <a class="skip" href="#cc-main" data-cc="skip">К содержимому</a>
+  <header>
+    <div class="cc-top">
+      <a class="cc-brand" href="./index.html"><img src="assets/logo.svg" width="36" height="36" alt=""> MilinCloud <small>3.0</small></a>
+      <div class="cc-top-tools">
+        <label><span class="cc-sr" data-cc="language">Язык</span><select id="cc-lang" aria-label="Язык"><option value="ru">RU</option><option value="en">EN</option></select></label>
+        <label><span class="cc-sr" data-cc="theme">Тема</span><select id="cc-theme" aria-label="Тема"><option value="dark" data-cc="dark">Тёмная</option><option value="light" data-cc="light">Светлая</option></select></label>
+        <a class="cc-back" href="./index.html#account" data-cc="accountLink">Кабинет ↗</a>
+      </div>
+    </div>
+  </header>
+  <main id="cc-main" class="cc-main">
+    <section class="cc-hero">
+      <div><p class="cc-kicker">MILINCLOUD / CONTROL CENTER</p><h1 data-cc="title">Твоя инфраструктура под контролем.</h1><p data-cc="intro">Локальные метрики, визуальная карта узлов, монитор доступности, журнал инцидентов и управление сеансами.</p></div>
+      <div class="cc-session-card">
+        <div class="cc-session-label" id="cc-mode" role="status">…</div>
+        <strong id="cc-user">—</strong>
+        <p id="cc-mode-info"></p>
+        <button id="cc-refresh" class="cc-button" type="button" data-cc="refresh">Обновить сеанс</button>
+      </div>
+      <div class="cc-notice" data-cc="notice">Реальные метрики и монитор доступны только настроенному оператору. Карта содержит вручную заданные условные узлы, не проверяет адреса и не управляет серверами. В деморежиме не вводите конфиденциальную информацию: изменения остаются в текущей вкладке.</div>
+      <a class="cc-back" href="./index.html" data-cc="back">← Обзор MilinCloud</a>
+    </section>
+    <noscript>Для Control Center включите JavaScript. Enable JavaScript.</noscript>
+    <div class="cc-tabs" role="tablist" aria-label="Control Center">
+      <button id="cc-tab-metrics" type="button" role="tab" aria-selected="true" aria-controls="cc-metrics"><span aria-hidden="true">▤</span><span data-cc="metrics">Сервер</span></button>
+      <button id="cc-tab-infrastructure" type="button" role="tab" aria-selected="false" aria-controls="cc-infrastructure" tabindex="-1"><span aria-hidden="true">◉</span><span data-cc="infrastructure">Карта</span></button>
+      <button id="cc-tab-monitor" type="button" role="tab" aria-selected="false" aria-controls="cc-monitor" tabindex="-1"><span aria-hidden="true">▥</span><span data-cc="monitor">Мониторинг</span></button>
+      <button id="cc-tab-incidents" type="button" role="tab" aria-selected="false" aria-controls="cc-incidents" tabindex="-1"><span aria-hidden="true">⚑</span><span data-cc="incidents">Инциденты</span></button>
+      <button id="cc-tab-account" type="button" role="tab" aria-selected="false" aria-controls="cc-account" tabindex="-1"><span aria-hidden="true">🔐</span><span data-cc="account">Сеансы</span></button>
+    </div>
+    <section class="cc-card">
+      <div id="cc-metrics" role="tabpanel" aria-labelledby="cc-tab-metrics"></div>
+      <div id="cc-infrastructure" role="tabpanel" aria-labelledby="cc-tab-infrastructure" hidden></div>
+      <div id="cc-monitor" role="tabpanel" aria-labelledby="cc-tab-monitor" hidden></div>
+      <div id="cc-incidents" role="tabpanel" aria-labelledby="cc-tab-incidents" hidden></div>
+      <div id="cc-account" role="tabpanel" aria-labelledby="cc-tab-account" hidden></div>
+    </section>
+    <p class="cc-footer" data-cc="footer">Самонаблюдение приложения не заменяет независимый SLA-мониторинг. Проверки выполняются только для собственного сервера. Смена языка закрывает несохранённые формы деморежима.</p>
+    <p id="cc-status" class="cc-footer" role="status"></p>
+  </main>
+</body>
+</html>

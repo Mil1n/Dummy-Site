@@ -51,6 +51,15 @@ class SiteTests(unittest.TestCase):
         t[0] += 60
         self.assertFalse(auth_throttled("fixture", "login", lambda: t[0]))
 
+    def test_control_public_allowlist_and_trusted_host(self):
+        for path in ("/control.html", "/control-shell.mjs", "/control-shell.css"):
+            with self.client.get(path) as response:
+                self.assertEqual(response.status_code, 200)
+        for path in ("/control_accounts.py", "/control_monitor.py", "/accounts.sqlite3", "/.git/config"):
+            self.assertEqual(self.client.get(path).status_code, 404)
+        self.assertEqual(self.client.get("/api/session", headers={"Host": "untrusted.example"}).status_code, 400)
+        self.assertEqual(self.client.get("/api/control/metrics").status_code, 403)
+
     def test_api_lab(self):
         self.assertEqual(self.client.get("/api/lab/status").json["status"], "ok")
         self.assertEqual(self.client.post("/api/lab/echo", json={"message": "Привет"}).json["length"], 6)

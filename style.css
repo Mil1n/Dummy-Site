@@ -409,3 +409,11 @@ input {
     transition: none !important;
   }
 }
+
+.cc-launch {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;max-width:570px;margin:12px 0 0;background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 9%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:14px;color:var(--fg);}
+.cc-launch > span {display:grid;gap:4px;min-width:0;}
+.cc-launch small {font-size:10px;letter-spacing:1px;white-space:normal;}
+.cc-launch strong {font-size:17px;font-weight:750;}
+.cc-launch span span {font-size:13px;color:var(--muted);}
+.cc-launch b {color:var(--cyan);font-size:24px;}
+.cc-launch:hover {border-color:var(--blue);}
